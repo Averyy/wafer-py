@@ -1,4 +1,4 @@
-# wafer guide
+# wafer-py guide
 
 Anti-detection HTTP client for Python. Built on [wreq](https://github.com/0x676e67/wreq-python) (Rust + BoringSSL).
 

@@ -1,4 +1,4 @@
-# wafer's website
+# The wafer-py website
 
 The home page and the docs, built with [Astro](https://astro.build) into static files.
 

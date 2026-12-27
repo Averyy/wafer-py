@@ -1,4 +1,4 @@
-export const repository = 'https://github.com/Averyy/wafer';
+export const repository = 'https://github.com/Averyy/wafer-py';
 export const files = `${repository}/blob/main`;
 export const changelog = `${files}/CHANGELOG.md`;
 export const siteList = `${files}/docs/site-list.md`;

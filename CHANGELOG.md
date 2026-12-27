@@ -1,8 +1,8 @@
 # Changelog
 
-All notable changes to wafer. Versions come from git tags (`hatch-vcs`); each
+All notable changes to wafer-py. Versions come from git tags (`hatch-vcs`); each
 release is on [PyPI](https://pypi.org/project/wafer-py/) and
-[GitHub Releases](https://github.com/Averyy/wafer/releases).
+[GitHub Releases](https://github.com/Averyy/wafer-py/releases).
 
 ## 0.8.6 - 2026-12-26
 

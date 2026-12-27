@@ -480,10 +480,10 @@ only time out (issue #4). Re-check them after changing any body-marker rule.
 | URL | Quotes | Status | Notes |
 |---|---|---|---|
 | `pypi.org/project/wafer-py/` | Shape and most others (the README) | pass | 2026-12-09: 200 290KB in 0.2s with a `browser_solver`. Was taken for `shape` and failed after the full timeout |
-| `github.com/Averyy/wafer` | same, plus a JSON data block | pass | 2026-12-09: 200 608KB in 0.9s with a `browser_solver`; was `shape` |
-| `github.com/Averyy/wafer/blob/main/docs/site-list.md` | Shape, Imperva hooks | pass | 2026-12-09: 200 751KB in 0.5s; was `shape`, then `imperva` once Shape was fixed |
-| `github.com/Averyy/wafer/blob/main/docs/ref-radware.md` | Radware sensor and template markers | pass | 2026-12-09: 200 286KB; was `radware` |
-| `github.com/Averyy/wafer/blob/main/docs/ref-imperva.md` | Imperva hooks | pass | 2026-12-09: 200 267KB; was `imperva` |
+| `github.com/Averyy/wafer-py` | same, plus a JSON data block | pass | 2026-12-09: 200 608KB in 0.9s with a `browser_solver`; was `shape` |
+| `github.com/Averyy/wafer-py/blob/main/docs/site-list.md` | Shape, Imperva hooks | pass | 2026-12-09: 200 751KB in 0.5s; was `shape`, then `imperva` once Shape was fixed |
+| `github.com/Averyy/wafer-py/blob/main/docs/ref-radware.md` | Radware sensor and template markers | pass | 2026-12-09: 200 286KB; was `radware` |
+| `github.com/Averyy/wafer-py/blob/main/docs/ref-imperva.md` | Imperva hooks | pass | 2026-12-09: 200 267KB; was `imperva` |
 | `docs.geetest.com/BehaviorVerification/deploy/client/web` | GeeTest (`gt4.js`, `initGeetest4`) | pass | 2026-12-09: 200 62KB; was `geetest`. No widget on the page: text, code samples and download links only |
 | `hproxy.com/blog/how-to-handle-f5-shape` | Shape | pass | 2026-12-09: 200 306KB; was `shape` |
 

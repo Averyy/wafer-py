@@ -1,4 +1,4 @@
-# wafer
+# wafer-py
 
 > Anti-detection HTTP client for Python wrapping wreq (Rust + BoringSSL).
 

@@ -25,7 +25,7 @@ configs:
 
 # wafer-recaptcha
 
-Labeled training data for [wafer](https://github.com/Averyy/wafer) reCAPTCHA grid solvers.
+Labeled training data for [wafer-py](https://github.com/Averyy/wafer-py) reCAPTCHA grid solvers.
 
 ## Configs
 

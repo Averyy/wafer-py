@@ -21,7 +21,7 @@ configs:
 
 # wafer-recaptcha-unlabeled
 
-Raw, unlabeled reCAPTCHA images collected by [wafer](https://github.com/Averyy/wafer). Backup of the collection pipeline output before manual labeling.
+Raw, unlabeled reCAPTCHA images collected by [wafer-py](https://github.com/Averyy/wafer-py). Backup of the collection pipeline output before manual labeling.
 
 For labeled, curated data see [Averyyyyyy/wafer-recaptcha](https://huggingface.co/datasets/Averyyyyyy/wafer-recaptcha).
 
