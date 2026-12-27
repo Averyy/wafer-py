@@ -22,10 +22,13 @@ npm test
 - Files in `src/assets` get a new name whenever their content changes, so browsers can keep them for a year.
 - `src/styles/site.css` holds the colours, type and shared parts. `home.css`, `docs.css` and `lost.css` (the 404 page) each start by importing it, which keeps the order of the rules fixed.
 - The picture for link previews (`src/assets/social.jpg`) is made from the home page's opening screen, and `favicon.ico` and the touch icon from `src/assets/icon.svg`. The logo in the header is `mark.svg`: the same drawing without the black behind the eyes. Make them again when either changes: `uv run python site/tools/share.py http://localhost:4321/` in the repository root, with the site running.
+- The fonts hold ASCII, a few typographic characters and the accents the docs use, which halves their size. Any other character shows in the system font.
 - Code in the docs takes its colours from `src/styles/code-theme.mjs`, the same ones the home page uses. `src/lib/code-layout.mjs` decides where its long lines break on a phone and how far they are indented.
 
 ## Hosting
 
 On Vercel, the project's Root Directory is `site`, with files outside the root directory included, because the docs read `../docs/guide.md` and `../llms.txt`. `vercel.json` skips the build when none of the three changed since the last deployment.
 
-The site's address, used in canonical links, the sitemap and link previews, is `SITE_URL` if that is set, and otherwise the production domain Vercel reports.
+The site's address, used in canonical links, the sitemap and link previews, is `site` in `astro.config.mjs`.
+
+Vercel Web Analytics runs on the live site only. `src/lib/analytics.ts` takes the script's address from the setting that Vercel passes to the build. After switching analytics on or off in Vercel, deploy again.

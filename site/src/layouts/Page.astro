@@ -3,6 +3,7 @@ import font from '../assets/fonts/schibsted-grotesk.woff2?url';
 import social from '../assets/social.jpg';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { analytics } from '../lib/analytics';
 
 interface Props {
   title: string;
@@ -14,6 +15,7 @@ interface Props {
 
 const { title, description, path, about = [], unlisted = false } = Astro.props;
 const url = new URL(path, Astro.site).href;
+const counter = analytics();
 ---
 
 <!doctype html>
@@ -40,6 +42,7 @@ const url = new URL(path, Astro.site).href;
 <meta property="og:image:alt" content="wafer: anti-detection HTTP client for Python. Three golden wafer sheets with a pair of ninja eyes in the filling.">
 <meta name="twitter:card" content="summary_large_image">
 {about.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': about }).replaceAll('<', '\\u003c')} />}
+{counter && <script is:inline defer {...counter} />}
 </head>
 <body>
 <slot name="artwork" />

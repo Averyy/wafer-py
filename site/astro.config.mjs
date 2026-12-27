@@ -3,10 +3,8 @@ import { defineConfig } from 'astro/config';
 import { codeLayout } from './src/lib/code-layout.mjs';
 import { codeTheme } from './src/styles/code-theme.mjs';
 
-const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL: production } = process.env;
-
 export default defineConfig({
-  site: SITE_URL ?? (production ? `https://${production}` : 'http://localhost:4321'),
+  site: 'https://www.wafer-py.com',
   output: 'static',
   trailingSlash: 'never',
   compressHTML: true,

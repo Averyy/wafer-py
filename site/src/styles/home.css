@@ -51,6 +51,7 @@
 }
 
 .portrait > * {
+  display: none;
   position: absolute;
   inset: 0;
 }
@@ -620,6 +621,10 @@ td {
     width: min(94vw, 34rem, max(74vw, 46svh));
     justify-self: center;
     margin: clamp(1.5rem, 6svh, 4rem) 0 0 -2.8%;
+  }
+
+  .portrait > * {
+    display: block;
   }
 
   .start,
