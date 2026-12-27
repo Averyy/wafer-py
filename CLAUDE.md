@@ -1,4 +1,4 @@
-# Wafer
+# wafer-py
 
 Anti-detection HTTP client for Python. Wraps wreq with opinionated defaults for TLS fingerprinting, challenge detection/solving, cookie caching, retry, and rate limiting.
 
@@ -30,7 +30,8 @@ uv run python -m wafer.browser.mousse    # mouse recorder / labeler
 - Every wreq client wafer builds gets `proxies=` or `no_proxy=True` (`BaseSession._wreq_proxy_kwargs`): given neither, wreq reads the OS proxy settings, which no other transport follows
 - **Before upgrading wreq, or when Chrome stable moves past the presented version**, follow "Upgrading" in `docs/ref-wreq.md`
 - Solver docs are `docs/ref-*.md`, one per WAF. Read `docs/ref-tls-chain.md` before touching `wafer/_aia.py`: several checks look redundant and are not, and it records the "hardening" ideas reverted for breaking real sites
-- Mousse changes update both `wafer/browser/mousse/README.md` and `README.md`
+- The docs are `docs/guide.md`, and the website's `/docs` pages are built from it. `README.md` is a short introduction that links there
+- Mousse changes update both `wafer/browser/mousse/README.md` and `docs/guide.md`
 - Reddit JSON reads use the Android app API (`wafer/_reddit_app.py`, `docs/ref-reddit.md`). Refresh `_APP_RELEASES` (real Play releases) as it ages. Never name third-party projects the recipe was learned from
 
 ## Browser hardening
