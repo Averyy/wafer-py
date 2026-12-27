@@ -1,0 +1,82 @@
+@import "./site.css";
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.bar {
+  position: static;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow: clip;
+}
+
+.lost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.sky {
+  width: min(81vw, 117svh, 82rem);
+  height: auto;
+}
+
+.lost h1 {
+  font-size: clamp(2.5rem, 4.6vw, 5rem);
+  font-weight: 790;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.lost p {
+  margin-top: 0.75rem;
+  font-size: clamp(1.125rem, 1.65vw, 1.625rem);
+  line-height: 1.4;
+  letter-spacing: -0.017em;
+}
+
+.lost .button {
+  margin-top: 1.75rem;
+}
+
+.lid {
+  animation: blink 5.7s infinite;
+}
+
+@keyframes blink {
+  0%, 53%, 58%, 100% {
+    transform: none;
+  }
+
+  55%, 55.8% {
+    transform: translateY(5px) scaleY(0);
+  }
+}
+
+@media (max-width: 879px) {
+  .lost {
+    padding-top: 1rem;
+  }
+
+  .sky {
+    width: min(113vw, 53rem);
+    margin-bottom: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lid {
+    animation: none;
+  }
+}

@@ -1,0 +1,14 @@
+---
+import { changelog, pypi, repository } from '../lib/links';
+import Brand from './Brand.astro';
+---
+
+<footer>
+  <Brand />
+  <nav aria-label="Footer">
+    <a href="/docs">Docs</a>
+    <a href={repository}>GitHub</a>
+    <a href={pypi}>PyPI</a>
+    <a href={changelog}>Changelog</a>
+  </nav>
+</footer>

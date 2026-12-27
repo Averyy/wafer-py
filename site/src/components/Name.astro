@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string;
+}
+
+const [name, aside] = Astro.props.text.split(/ (?=\([^()]*\)$)/);
+---
+
+{name}{aside && <>{' '}<span>{aside}</span></>}

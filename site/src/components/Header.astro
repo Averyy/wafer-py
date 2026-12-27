@@ -1,0 +1,14 @@
+---
+import { repository } from '../lib/links';
+import Brand from './Brand.astro';
+
+const reading = Astro.url.pathname.startsWith('/docs');
+---
+
+<header class="bar">
+  <Brand />
+  <nav aria-label="Main">
+    <a href="/docs" aria-current={reading ? 'location' : undefined}>Docs</a>
+    <a href={repository}>GitHub <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5 16 4M5 4h11v11"/></svg></a>
+  </nav>
+</header>

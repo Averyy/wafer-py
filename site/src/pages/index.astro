@@ -1,0 +1,146 @@
+---
+import Artwork from '../components/Artwork.astro';
+import Copy from '../components/Copy.astro';
+import Ending from '../components/Ending.astro';
+import Name from '../components/Name.astro';
+import Page from '../layouts/Page.astro';
+import { agentGuide, repository, siteList } from '../lib/links';
+import '../styles/home.css';
+import guide from '../../../docs/guide.md?raw';
+
+const outcomes = [
+  {
+    how: 'handled over HTTP',
+    names: ['Alibaba ACW', 'Alibaba TMD', 'Amazon', 'cookie gates', 'Google SearchGuard (experimental)', 'Imperva', 'proof-of-work gates', 'Radware', 'Reddit'],
+  },
+  {
+    how: 'handled in a real browser',
+    names: ['Akamai', 'Akamai denial pages', 'AWS WAF', 'Brave Search', 'Cloudflare', 'DataDome', 'Discourse', 'F5 Shape', 'Fastly', 'GeeTest', 'hCaptcha checkbox', 'Kasada', 'PerimeterX', 'reCAPTCHA v2', 'Vercel', 'other JavaScript challenges'],
+  },
+  {
+    how: 'reported to your code',
+    names: ['Arkose FunCaptcha', 'Cloudflare block pages', 'eBay captcha'],
+  },
+];
+const listed = outcomes.flatMap(({ names }) => names).length;
+const counted = Number(guide.match(/identifies (\d+) WAF challenge/)?.[1]);
+if (counted !== listed) throw new Error(`docs/guide.md counts ${counted} challenges, but the home page lists ${listed}. Update its list.`);
+
+const title = 'wafer-py: anti-detection HTTP client for Python';
+const description = "wafer is an open-source HTTP client for Python with Chrome's TLS and HTTP/2 fingerprint and built-in challenge solvers.";
+const about = [
+  { '@type': 'WebSite', name: 'wafer-py', alternateName: 'wafer', url: Astro.site },
+  {
+    '@type': 'SoftwareSourceCode',
+    name: 'wafer',
+    description,
+    url: Astro.site,
+    codeRepository: repository,
+    programmingLanguage: 'Python',
+    runtimePlatform: 'Python 3.12 or newer',
+  },
+];
+---
+
+<Page {title} {description} path="/" {about}>
+<Artwork slot="artwork" />
+  <div class="peel">
+
+    <section class="hero">
+      <h1>wafer</h1>
+      <p>Anti-detection <span class="phrase">HTTP client</span> for Python.</p>
+      <a class="button" href="#start">Get started <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+      <div class="portrait" role="img" aria-label="Three golden wafer sheets with a pair of ninja eyes looking out from the filling">
+        <svg class="base" viewBox="0 0 1364 1153" aria-hidden="true"><use href="#lower"/></svg>
+        <svg class="tray" viewBox="0 0 1364 1153" aria-hidden="true"><use href="#center"/><use class="eyes" href="#face"/></svg>
+        <svg class="cover" viewBox="0 0 1364 1153" aria-hidden="true"><use href="#upper"/></svg>
+      </div>
+    </section>
+
+    <section class="start" id="start">
+      <h2>Get the page your browser gets.</h2>
+      <p>Many websites answer Python scripts with a 403. wafer's requests look like Chrome's to the server. The response object works like the ones in requests and httpx.</p>
+      <Copy text="pip install wafer-py" />
+<pre><code><i>import</i> wafer
+
+resp = wafer.<b>get</b>(<s>"https://example.com"</s>)
+<b>print</b>(resp.status_code, resp.text)</code></pre>
+      <p class="fine">Requires Python 3.12 or newer. <span class="phrase">The full guide</span> is in the <a href="/docs">docs</a>.</p>
+    </section>
+
+    <section class="sheet one" id="looks">
+      <h2>The same fingerprint as Chrome.</h2>
+      <p>Websites can identify a client by its TLS handshake and HTTP/2 settings. wafer's are identical to Chrome's. Many protected sites need nothing more than that.</p>
+      <table>
+        <caption>JA4 is a fingerprint of the TLS handshake. Measured at tls.peet.ws on <span class="phrase">26 December 2026</span>.</caption>
+        <tr><th scope="row">requests</th><td>t13d1712h1_<wbr>ab0a1bf427ad_<wbr>882d495ac381</td></tr>
+        <tr class="same"><th scope="row">wafer</th><td>t13d1517h2_<wbr>8daaf6152771_<wbr>cb7bf5808d99</td></tr>
+        <tr class="same"><th scope="row">Chrome 159</th><td>t13d1517h2_<wbr>8daaf6152771_<wbr>cb7bf5808d99</td></tr>
+      </table>
+    </section>
+
+    <section class="sheet two" id="spots">
+      <h2>Built-in challenge solvers.</h2>
+      <p>wafer recognizes challenge pages from Cloudflare, Akamai, DataDome and others. It solves them over HTTP or in a real browser and adds the cookies to your session.</p>
+<pre><code><i>from</i> wafer <i>import</i> SyncSession
+<i>from</i> wafer.browser <i>import</i> BrowserSolver
+
+solver = <b>BrowserSolver</b>()
+<span class="call">session = <b>SyncSession</b>(<wbr>browser_solver=solver)</span></code></pre>
+      <p class="fine">The browser solver is an optional extra: <code>pip install "wafer-py[browser]"</code></p>
+    </section>
+
+    <section class="sheet three" id="keeps">
+      <h2>Solved challenges are remembered.</h2>
+      <p>wafer saves the cookies from a solved challenge in the folder you choose. Later runs use them until they expire. The <code>rate_limit</code> option sets a minimum gap between requests to the same host.</p>
+<pre><code>session = <b>SyncSession</b>(
+    cache_dir=<s>"cookies"</s>,
+    rate_limit=<s>2.0</s>,
+)</code></pre>
+    </section>
+
+    <div class="track bottom" aria-hidden="true"><div class="pin"><div class="sheetbox">
+      <svg viewBox="0 0 1364 1153" aria-hidden="true"><use href="#lower"/></svg>
+      <svg class="dusk" viewBox="0 0 1364 1153" aria-hidden="true"><use href="#cream" fill="url(#shade)" transform="matrix(1 .012 0 1.034 0 163)"/></svg>
+      <svg viewBox="0 0 1364 1153" aria-hidden="true"><use class="eyes shut" href="#face" y="197"/></svg>
+    </div></div></div>
+    <div class="track middle" aria-hidden="true"><div class="pin"><div class="sheetbox">
+      <svg viewBox="0 0 1364 1153" aria-hidden="true"><use href="#center"/><use class="eyes" href="#face"/></svg>
+    </div></div></div>
+    <div class="track top" aria-hidden="true"><div class="pin"><div class="sheetbox">
+      <svg viewBox="0 0 1364 1153" aria-hidden="true"><use href="#upper"/></svg>
+    </div></div></div>
+
+  </div>
+
+  <div class="scope">
+    <section class="knows" id="knows">
+      <h2>{listed} challenges it recognizes.</h2>
+      {outcomes.map(({ how, names }) => (
+        <h3>{names.length} {how}</h3>
+        <ul>{names.map((name) => <li><Name text={name} /></li>)}</ul>
+      ))}
+      <p>The <a href={siteList}>site list</a> has the result and test date for each website.</p>
+    </section>
+
+    <section class="limits" id="limits">
+      <h2>What it can't solve.</h2>
+      <ul>
+        <li>DataDome's slider and audio captchas</li>
+        <li>hCaptcha's image rounds</li>
+        <li>Arkose FunCaptcha</li>
+        <li>The in-house sliders at JD, Shopee and Binance</li>
+      </ul>
+      <p>An unsolved challenge raises <code>ChallengeDetected</code>. The exception includes the challenge type and the response.</p>
+      <p>HTML parsing and proxy rotation are outside its scope.</p>
+    </section>
+  </div>
+
+  <section class="agents" id="agents">
+    <h2>Docs for coding agents.</h2>
+    <p><a href="/llms.txt">llms.txt</a> describes the whole API and its common mistakes in one file. This prompt tells your agent to read it.</p>
+    <Copy text={`Read ${agentGuide} and use wafer-py for the HTTP requests in this project.`}>Read <span>https://<wbr>www.wafer-py.com/<wbr>llms.txt</span> and use wafer-py for the HTTP requests in this project.</Copy>
+  </section>
+<Ending slot="ending" />
+<script src="../scripts/wafer.js"></script>
+</Page>

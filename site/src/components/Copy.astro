@@ -1,0 +1,12 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="take">
+  <code><slot>{text}</slot></code>
+  <button type="button" data-copy={text} aria-live="polite"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#copy-icon"/><path d="m3 10 5 5 9-10"/></svg><span>Copy</span></button>
+</div>

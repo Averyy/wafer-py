@@ -1,0 +1,14 @@
+---
+import wafer from '../assets/wafer.svg?raw';
+import { inside } from '../lib/svg';
+---
+
+<svg class="artwork" width="0" height="0" aria-hidden="true">
+  <defs set:html={inside(wafer)} />
+  <defs>
+    <g id="copy-icon">
+      <rect x="7" y="7" width="11" height="11" rx="2"/>
+      <path d="M3.5 13A1.8 1.8 0 0 1 2 11V4a2 2 0 0 1 2-2h7a1.8 1.8 0 0 1 2 1.5"/>
+    </g>
+  </defs>
+</svg>

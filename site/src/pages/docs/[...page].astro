@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import Name from '../../components/Name.astro';
+import Page from '../../layouts/Page.astro';
+import { docs } from '../../lib/docs';
+import '../../styles/docs.css';
+
+export async function getStaticPaths() {
+  const pages = await docs();
+  return pages.map((page, place) => ({
+    params: { page: page.data.path.slice('/docs/'.length) || undefined },
+    props: { page, pages, before: pages[place - 1], after: pages[place + 1] },
+  }));
+}
+
+const { page, pages, before, after } = Astro.props;
+const { title, description, path, parts } = page.data;
+const { Content } = await render(page);
+const groups = [...new Set(pages.map(({ data }) => data.group))];
+
+const url = new URL(path, Astro.site).href;
+const trail = [
+  { name: 'wafer', item: new URL('/', Astro.site).href },
+  { name: 'Docs', item: new URL('/docs', Astro.site).href },
+  ...(path === '/docs' ? [] : [{ name: title, item: url }]),
+];
+const about = [
+  { '@type': 'TechArticle', headline: title, description, url },
+  { '@type': 'BreadcrumbList', itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, ...step })) },
+];
+---
+
+<Page title={path === '/docs' ? 'wafer-py docs' : `${title} - wafer-py docs`} {description} {path} {about}>
+<a class="skip" slot="skip" href="#page">Skip to the page</a>
+<div class="docs">
+  <details class="pages">
+    <summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/></svg>All pages <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m3 7 7 7 7-7"/></svg></summary>
+    <nav aria-label="Docs">
+      {groups.map((group, i) => (
+        <div>
+          <p id={`group-${i}`}>{group}</p>
+          <ul aria-labelledby={`group-${i}`}>
+            {pages.filter(({ data }) => data.group === group).map(({ data }) => (
+              <li>
+                <a href={data.path} aria-current={data.path === path ? 'page' : undefined}><Name text={data.title} /></a>
+                {data.path === path && parts.length > 1 && (
+                  <ul>
+                    {parts.map(({ slug, text }) => <li><a href={`#${slug}`}><Name {text} /></a></li>)}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </details>
+
+  <article id="page" tabindex="-1">
+    <h1>{title}</h1>
+    <Content />
+    <nav class="turn" aria-label="Previous and next page">
+      {before && <a rel="prev" href={before.data.path}><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 10H3m7-7-7 7 7 7"/></svg> {before.data.title}</a>}
+      {after && <a rel="next" href={after.data.path}>{after.data.title} <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-7-7 7 7-7 7"/></svg></a>}
+    </nav>
+  </article>
+</div>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.pages')!;
+  const current = menu.querySelector<HTMLElement>('[aria-current]')!;
+  const wide = matchMedia('(min-width: 960px)');
+  const place = () => {
+    if (!CSS.supports('selector(::details-content)')) menu.open = wide.matches;
+    if (wide.matches && current.offsetTop > menu.clientHeight * 0.64) menu.scrollTop = current.offsetTop - menu.clientHeight * 0.35;
+  };
+  place();
+  wide.addEventListener('change', place);
+</script>
+</Page>

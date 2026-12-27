@@ -157,7 +157,7 @@ API host. When `solve_origin` is set it is used as the navigation target for any
 challenge; the Imperva-specific `imperva_embedder` heuristic above still runs as
 the fallback when `solve_origin` is None. An explicit `solve_origin` therefore
 **overrides** the Imperva auto-derivation. Use it for any JSON/XHR API that can't
-be top-navigated (see the README "Browser Solving" section and `llms.txt`).
+be top-navigated (see "Browser Solving" in `docs/guide.md` and `llms.txt`).
 
 ### 2. TLS-stack fingerprinting -> native-TLS bypass (`wafer/_native_tls.py`)
 

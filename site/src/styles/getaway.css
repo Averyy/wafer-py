@@ -1,0 +1,67 @@
+.closeup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1962 / 801;
+  min-height: min(44vw, 28rem);
+  overflow: hidden;
+  overflow-anchor: none;
+  mask-image: linear-gradient(transparent, black 16%, black 89%, transparent);
+}
+
+.getaway {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 1962 / 801;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.waiting .getaway img {
+  visibility: hidden;
+}
+
+.getaway :is(img, canvas) {
+  position: absolute;
+  max-width: none;
+}
+
+.getaway [data-depth] {
+  will-change: translate, transform;
+}
+
+.getaway :is(.west, .east) {
+  transform-origin: 0 0;
+}
+
+.getaway .west {
+  left: calc(100% * 130 / 1962);
+  top: calc(100% * 249.5 / 801);
+  width: calc(100% * 1000 / 1962);
+  height: calc(100% * 352 / 801);
+  transform: rotate(42deg) translate(1.75%, -50%);
+}
+
+.getaway .east {
+  left: calc(100% * 1773.6 / 1962);
+  top: calc(100% * 410.45 / 801);
+  width: calc(100% * 940 / 1962);
+  height: calc(100% * 221.76 / 801);
+  transform: rotate(142deg) translate(1.117%, -50%);
+}
+
+.getaway .flight {
+  left: calc(100% * 644 / 1962);
+  top: calc(100% * 168 / 801);
+  width: calc(100% * 896 / 1962);
+  height: calc(100% * 448 / 801);
+}
+
+@media (max-width: 699px), (max-width: 879px) and (min-height: 500px) {
+  .closeup {
+    min-height: min(86vw, 28rem);
+  }
+}

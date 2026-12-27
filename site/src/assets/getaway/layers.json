@@ -1,0 +1,16 @@
+{
+  "layers": [
+    {"file": "sky.svg", "depth": 0},
+    {"file": "moon.svg", "depth": 0.045},
+    {"file": "cirrus.svg", "depth": 0.11, "drift": -37},
+    {"file": "scud.svg", "depth": 0.19, "drift": -52},
+    {"file": "horizon.svg", "depth": 0.26},
+    {"file": "city.svg", "depth": 0.4},
+    {"file": "lamps.svg", "depth": 0.55},
+    {"file": "beam.svg", "depth": 0.55, "beam": "west"},
+    {"file": "beam.svg", "depth": 0.55, "beam": "east"},
+    {"file": "wafer.svg", "depth": 0.66, "flight": true},
+    {"file": "tanks.svg", "depth": 0.74},
+    {"file": "roofs.svg", "depth": 1}
+  ]
+}

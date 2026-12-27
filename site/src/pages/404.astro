@@ -1,0 +1,15 @@
+---
+import escape from '../assets/escape.svg?raw';
+import Page from '../layouts/Page.astro';
+import { inside } from '../lib/svg';
+import '../styles/lost.css';
+---
+
+<Page title="Page not found - wafer-py" description="This address doesn't lead to a page on the wafer site." path="/404" unlisted>
+<section class="lost">
+  <svg class="sky" viewBox="0 0 1200 453" role="img" aria-label="404. A wafer slips across the moon between the two fours." set:html={inside(escape)} />
+  <h1>Page not found.</h1>
+  <p>Technically, one better than a 403.</p>
+  <a class="button" href="/docs">Read the docs <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-7-7 7 7-7 7"/></svg></a>
+</section>
+</Page>
