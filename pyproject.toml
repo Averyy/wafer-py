@@ -28,7 +28,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Averyy/wafer-py"
+Homepage = "https://www.wafer-py.com"
+Documentation = "https://www.wafer-py.com/docs"
 Repository = "https://github.com/Averyy/wafer-py"
 Issues = "https://github.com/Averyy/wafer-py/issues"
 Changelog = "https://github.com/Averyy/wafer-py/releases"

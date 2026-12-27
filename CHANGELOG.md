@@ -4,6 +4,16 @@ All notable changes to wafer-py. Versions come from git tags (`hatch-vcs`); each
 release is on [PyPI](https://pypi.org/project/wafer-py/) and
 [GitHub Releases](https://github.com/Averyy/wafer-py/releases).
 
+## Unreleased
+
+### Changed
+
+- The project is called wafer-py everywhere: the repository moved to
+  [Averyy/wafer-py](https://github.com/Averyy/wafer-py), and the old address redirects.
+  The import is still `wafer`.
+- The docs are at [www.wafer-py.com](https://www.wafer-py.com/docs), and their text is
+  `docs/guide.md`. The README is a short introduction.
+
 ## 0.8.6 - 2026-12-26
 
 ### Fixed
