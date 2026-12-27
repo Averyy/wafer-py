@@ -5,14 +5,16 @@ interface Setting {
   sessionEndpoint?: string;
 }
 
+const absolute = (path?: string) => path && new URL(path, 'https://www.wafer-py.com/').pathname;
+
 export function analytics() {
   const { VERCEL_ENV, VERCEL_OBSERVABILITY_CLIENT_CONFIG } = process.env;
   if (VERCEL_ENV !== 'production') return;
   const setting: Setting = JSON.parse(VERCEL_OBSERVABILITY_CLIENT_CONFIG || '{}').analytics ?? {};
   return {
-    src: setting.scriptSrc ?? '/_vercel/insights/script.js',
-    'data-view-endpoint': setting.viewEndpoint,
-    'data-event-endpoint': setting.eventEndpoint,
-    'data-session-endpoint': setting.sessionEndpoint,
+    src: absolute(setting.scriptSrc) ?? '/_vercel/insights/script.js',
+    'data-view-endpoint': absolute(setting.viewEndpoint),
+    'data-event-endpoint': absolute(setting.eventEndpoint),
+    'data-session-endpoint': absolute(setting.sessionEndpoint),
   };
 }
