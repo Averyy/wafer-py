@@ -4,7 +4,7 @@ All notable changes to wafer-py. Versions come from git tags (`hatch-vcs`); each
 release is on [PyPI](https://pypi.org/project/wafer-py/) and
 [GitHub Releases](https://github.com/Averyy/wafer-py/releases).
 
-## Unreleased
+## 0.8.7 - 2026-12-28
 
 ### Changed
 
