@@ -12,7 +12,7 @@ over the transport, the rest go to the browser (`wafer/browser/_akamai.py`,
 |---|---|---|---|
 | bm-verify interstitial: 200, about 2.2 KB, posts a token and a proof of work | www.amazon.co.uk | `is_akamai_interstitial` (body, any status; the arithmetic must be a running script's code) | **Inline**, no browser (`parse_akamai_interstitial`) |
 | Script refusal: small 403/429 "Error Page" that sets `bm_s`/`bm_so` and loads `/<random>?v=<uuid>` | www.ebay.ca, homedepot.com | Set-Cookie `bm_so`/`sbsd_o` on a 403/429 (header fast path) | Browser: one retried navigation after the script posts |
-| Behavioral challenge (`sec-if-cpt`, `behavioral-content`) | homedepot.com, chewy.com | The markers as element ids/classes in the page's tags (not text), with or without `_abck` | Browser |
+| Behavioral challenge (`sec-if-cpt`, `behavioral-content`) | homedepot.com, chewy.com | The markers as element ids/classes in the page's tags (not text), with or without `_abck` | Browser, on a time zone that fits the address ("The browser's time zone"). Refused, start over in a fresh context (four at most) |
 | Explicit 403 denial | www.mouser.com | AkamaiGHost, a nonempty `x-reference-error`, the English denial title, and no PerimeterX cookie or markup (its scripts' hosts or its `px-captcha` mount, not its copy; PerimeterX's block page has the same title) | Browser: move the mouse until the page's sensor has reported, ask again once, then clear the DataDome or Akamai check behind it. Still denied, start over in a fresh context (four at most). A denial that stays is reported to the caller. |
 | Sensor global on a 403 without Akamai's cookies (`bazadebezolkohpepadr`) | no page recorded | The global in a script the page runs, not text | Browser |
 | Sensor challenge (`_abck` + `bmSz` / `sensor_data`) | various (no page recorded, see "Sensor challenge markers") | Set-Cookie + `bmSz`, `sensor_data` or `_BomA` in a script the page runs (its opening tag or its code; not text or another tag's attribute), on a non-200, 5xx included | Browser |
@@ -358,6 +358,60 @@ Also seen:
   until SwiftShader was kept to WebGL: Chrome had been painting the whole page with it
   (`--disable-gpu-compositing` in `ref-headless.md`).
 
+## The browser's time zone (homedepot.com)
+
+The check page's script reads the time zone, in the page and in a shared worker, and
+homedepot.com refuses a new visitor whose zone does not fit the address it comes from. The
+check page (200) turns into the 403 "Error Page" 1 to 2 s later. It looked like a refusal of
+Linux, because a container's clock is UTC and wafer then said Europe/London, while a Mac or a
+PC has its owner's zone.
+
+Measured 2026-12-27 and 28 from one Canadian address: a native linux/arm64 container,
+Google Chrome 159 saying Chrome OS 158 (156 in two), `/c/Return_Policy` but for four visits to a
+product page, each a new visitor:
+
+| Browser's zone | Let in |
+|---|---|
+| America/Toronto | 17 of 17 |
+| America/New_York | 1 of 1 |
+| America/Vancouver | 1 of 1 |
+| Europe/London, what wafer said until then | 3 of 22 |
+| Europe/Paris | 0 of 1 |
+
+Toronto 5 of 5 and London 0 of 3 of these were taken in turns, 90 s apart, with only `TZ`
+changed. In ten of the Toronto visits wafer found the zone itself (below). The right side
+of the world seems to be enough: Vancouver is three hours off. macOS, on Toronto by its own
+clock, was let in 2 of 2. The nine Linux passes of 2026-12-25 (`ref-headless.md`) had
+`TZ=America/Toronto` too.
+
+**What wafer does.** `timezone=` and `TZ` choose the zone, else the computer's own is used. Only a
+computer on UTC with neither set, as a container is, gets `_INHERITED_UTC_ZONE`, America/Toronto
+(the last two visits in the table: a `get()` in 8.0 s and a `render()` in 11.8 s).
+A server elsewhere should set its own: a zone from the wrong side of the world is refused.
+
+Not every site with the check page weighs the zone. www.shoppersdrugmart.ca let the same container
+through its check page on America/Toronto (2 of 2) and on Europe/London (1 of 1), 2026-12-28.
+
+Two ways of finding the zone worked and were left out. homedepot.com and chewy.com name the
+place of the edge server that answered (`akamai-request-bc: [...,c=g,n=CA_ON_TORONTO,...]`), but
+hardly any other site does. Asking a location service for the zone of the IP address
+(`get.geojs.io`) works everywhere, but would have every wafer on a UTC computer contact an
+outside service that its user did not choose.
+
+What made no difference there, each looked at because it had fitted a few visits:
+
+- the claimed Chrome OS version: 156 was refused 2 of 2, like 158
+- starting over in fresh contexts on the same zone: one solve got in on its third, another was
+  refused in all five
+- having the page's answer wait for the sensor's full report. A quick machine sends the answer
+  first, and the visits let in on the Mac had it the other way round. Held back until the full
+  report was in, it was refused all the same, and on Toronto it is let in without
+- opening the home page first, over HTTP (refused, 1 of 1)
+
+A context refused right after its check page is not asked again: the reload was refused every
+time (16 of 16). The solve starts over in a fresh context at once, with WebGL as it was, up to
+four times. It used to wait 8 s, reload, wait 15 s and give up. The last context still does.
+
 ## What comes behind the check page
 
 The behavioral page (`sec-if-cpt`) can hide another protection: DataDome on www.mouser.com,
@@ -602,7 +656,7 @@ Intel graphics, audio devices and an x86 processor was refused 4 of 4.
 So `_advance_rotation` goes to Safari at once when `akamai_turned_away`: a 403 or
 429 with `bm_so`, or with `bm_s` from AkamaiGHost, that is not the behavioral
 page. homedepot.com and Shoppers Drug Mart's API refuse Linux and serve macOS the
-same way (below); wafer's Safari has not been tried on them.
+same way (below).
 
 **Two faults in the solve, found on the way.** Neither was enough for eBay from
 Linux, and both were real:
@@ -680,8 +734,9 @@ which says macOS, after a refusal of this kind.
 **A behavioral page can turn into a refusal.** On www.shoppersdrugmart.ca the page was 200
 with `sec-if-cpt`, and 1.4-1.7 s later, its sensor having run, the main document was a 403
 "Access Denied". The handler decided what it was facing once, at the start, so it polled the
-denial for the rest of the budget (81 s). It now treats the new document as a refusal: one
-retried navigation, then an end after `_DENY_RETRY_GRACE` (24.7 s live). That one live retry
+denial for the rest of the budget (81 s). It now treats the new document as a refusal: a fresh
+context while there may be one, else one retried navigation and an end after
+`_DENY_RETRY_GRACE` (24.7 s live). That one live retry
 was refused again; retries on 2026-12-24 cleared 2 of 8 refusals on this site (below). A denial with no script in
 it can neither post nor move, so it gets the retry after `_DENY_STATIC_WAIT` and no grace. A
 behavioral page drawn by the retry runs for at most twice `_BEHAVIORAL_GRACE` after it.

@@ -530,9 +530,10 @@ solver = BrowserSolver(
     # otherwise gives it the session's proxy (see "Proxies" below)
     egress_guard_proxy=None,  # optional loopback SOCKS5 destination guard
     executable_path=None, # optional Chrome/Chromium executable override
-    timezone=None,        # IANA zone for the browser, e.g. "America/Toronto";
-                          # None inherits the process clock; no guarantee of
-                          # avoiding challenges
+    timezone=None,        # IANA zone for the browser, e.g. "America/Toronto".
+                          # Some sites refuse a zone that does not fit the IP.
+                          # None inherits the process clock, or America/Toronto
+                          # on a UTC clock with no TZ set
     platform=None,        # "chromeos" presents a Linux host's Chrome as Chrome
                           # OS's, for sites that refuse Linux browsers
 )

@@ -838,9 +838,10 @@ solver = BrowserSolver(
                           # filter; raises if combined with any proxy=
     executable_path=None, # Chrome override
     timezone=None,        # IANA zone (unknown: ValueError); set your egress
-                          # region. None inherits the process TZ, but UTC by
-                          # default (no TZ set) becomes Europe/London (some
-                          # WAFs refuse UTC); an explicit TZ=UTC is kept
+                          # region: some WAFs refuse a zone that does not
+                          # fit the IP. None inherits the process TZ, but UTC
+                          # by default (no TZ set) becomes America/Toronto;
+                          # an explicit TZ=UTC is kept
     platform=None,        # "chromeos" (Linux hosts only, else ValueError):
                           # the browser and every Chrome identity of the
                           # sessions using it say Chrome OS. Use it on a Linux

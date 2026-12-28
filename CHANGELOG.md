@@ -13,6 +13,20 @@ release is on [PyPI](https://pypi.org/project/wafer-py/) and
   The import is still `wafer`.
 - The docs are at [www.wafer-py.com](https://www.wafer-py.com/docs), and their text is
   `docs/guide.md`. The README is a short introduction.
+- In a container or on a server whose clock is UTC, with no `timezone=` and no `TZ`, the
+  browser runs on America/Toronto instead of Europe/London. Set `TZ` to your server's
+  region if it is elsewhere: some sites refuse a zone that does not fit the IP address.
+
+### Fixed
+
+- Pages of www.homedepot.com that Akamai puts its check page in front of are read from
+  Linux containers again. Akamai refuses a browser whose time zone does not fit its address,
+  and wafer said Europe/London there.
+- When Akamai refuses a browser right after its check page, a solve or `render()` starts over in
+  a fresh browser session at once, up to four times. It used to wait and reload for about 24 s
+  and give up.
+- The mouse recordings are read before a page is opened. Read during a new browser's first
+  page, they held up the page's shared worker for up to 1.5 s.
 
 ## 0.8.6 - 2026-12-26
 
